@@ -18,8 +18,11 @@ namespace DVLD.user_Controls
         private clsLocalDrivingLicenseApplication _LocalDrivingLicenseApp;
         private int _LocalDrivingLicenseAppID = -1;
         public int LocalDrivingLicenseAppID { get { return _LocalDrivingLicenseAppID; } }
-        
-       
+        public ctrlLocalDrivingLicenseApplicationInfo()
+        {
+            InitializeComponent();
+        }
+
         public void LoadApplicationInfo(int localDrivingApplicationID)
         {
             _LocalDrivingLicenseApp = clsLocalDrivingLicenseApplication.Find(localDrivingApplicationID);
