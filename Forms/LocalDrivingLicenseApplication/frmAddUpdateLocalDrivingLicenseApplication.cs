@@ -135,7 +135,7 @@ namespace DVLD.Forms.LocalDrivingLicenseApplication
             {
                 _LocalDrivingLicenseApp.CreatedByUserID = clsGlobalProjectSettings.CurrentUserId;
                 if (clsLocalDrivingLicenseApplication.GetActiveApplicationIDForLicenseClass
-                    (_LocalDrivingLicenseApp.PersonID, _LocalDrivingLicenseApp.ApplicationType, _LocalDrivingLicenseApp.LicenseClassID)==-1)
+                    (_LocalDrivingLicenseApp.PersonID, _LocalDrivingLicenseApp.ApplicationType, _LocalDrivingLicenseApp.LicenseClassID)!=-1)
                 {
                     MessageBox.Show("This Person Has Already an Active Application For the same License Class", "Error!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;

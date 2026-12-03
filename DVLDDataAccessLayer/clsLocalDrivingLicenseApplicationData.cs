@@ -13,7 +13,7 @@ namespace DVLDDataAccessLayer
         static public bool GetLocalDrivingLicenseApplicationByID(int LocalDrivingLicenseApplicationID,ref int ApplicationID,ref int LicenseClassID,ref short PassedTests)
         {
             bool isFound = false;
-            string query = "select * from LocalDrivingLicenseApplication where LocalDrivingLicenseApplicationID=@LocalDrivingLicenseApplicationID";
+            string query = "select * from LocalDrivingLicenseApplicationsInfo where LocalDrivingLicenseApplicationID=@LocalDrivingLicenseApplicationID";
             SqlConnection connection = new SqlConnection(ClsDataAccessSetting.ConnectionString);
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
@@ -26,7 +26,7 @@ namespace DVLDDataAccessLayer
                 {
                     ApplicationID = (int)reader["ApplicationID"];
                     LicenseClassID = (int)reader["LicenseClassID"];
-                    PassedTests = (short)reader["PassedTests"];
+                    PassedTests = (short)(int) reader["PassedTests"];
 
                     isFound = true;
                 }
