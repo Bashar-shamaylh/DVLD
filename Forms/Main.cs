@@ -89,7 +89,7 @@ namespace DVLD.Forms
 
         private void localDrivingLicenseApplicationToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmListLocalDrivingLicenseApplications frm=new frmListLocalDrivingLicenseApplications();
+            frmListLocalDrivingLicenseApplications frm = new frmListLocalDrivingLicenseApplications();
             frm.MdiParent = this;
             frm.Show();
         }
