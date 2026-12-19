@@ -26,5 +26,11 @@ namespace DVLD.Forms.TestAppointments
         {
             this.Close();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            frmAddEditTestAppointment frm=new frmAddEditTestAppointment();
+            frm.Show();
+        }
     }
 }

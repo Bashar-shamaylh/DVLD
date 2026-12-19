@@ -123,6 +123,10 @@ namespace DVLDBussnissLayer
         {
             return clsLocalDrivingLicenseApplicationData.isPersonHasApplicationWithLicenseClassID (personID,licenseClassID);
         }
+        public int GetNumberOfTestTrials( clsTestType.enTestType testtypeid)
+        {
+            return clsLocalDrivingLicenseApplicationData.GetNumberOfTestTrials(this.LocalDrivingLicenseApplicationID, (int)testtypeid);
+        }
 
     }
 }

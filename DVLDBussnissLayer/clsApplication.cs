@@ -70,7 +70,7 @@ namespace DVLDBussnissLayer
         {
 
 
-            int ApplicationID = -1;
+            int ApplicationID = id;
             int PersonID = -1;
             int ApplicationType =-1;
             int CreatedByUserID = -1;

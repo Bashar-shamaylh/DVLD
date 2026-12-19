@@ -20,7 +20,7 @@ namespace DVLD.user_Controls
             if (_Application == null)
             {
                 ResetControlInfo();
-                MessageBox.Show("Error", "No Application With This ID", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error", " No Application With This ID", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             _ApplicationID = applicationid;

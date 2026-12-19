@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             this.grpTestTitle = new System.Windows.Forms.GroupBox();
-            this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.lblManagePeople = new System.Windows.Forms.Label();
+            this.dtpAppointmentDate = new System.Windows.Forms.DateTimePicker();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.lblApplicationFees = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.lblTrial = new System.Windows.Forms.Label();
             this.lblClassType = new System.Windows.Forms.Label();
             this.lblApplicantName = new System.Windows.Forms.Label();
@@ -42,16 +42,16 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.lbl1 = new System.Windows.Forms.Label();
-            this.lblApplicationFees = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblScheduleTestTitle = new System.Windows.Forms.Label();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.dtpAppointmentDate = new System.Windows.Forms.DateTimePicker();
+            this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            this.btnClose = new System.Windows.Forms.Button();
             this.grpTestTitle.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -71,7 +71,7 @@
             this.grpTestTitle.Controls.Add(this.label5);
             this.grpTestTitle.Controls.Add(this.label3);
             this.grpTestTitle.Controls.Add(this.lbl1);
-            this.grpTestTitle.Controls.Add(this.lblManagePeople);
+            this.grpTestTitle.Controls.Add(this.lblScheduleTestTitle);
             this.grpTestTitle.Controls.Add(this.groupBox1);
             this.grpTestTitle.Location = new System.Drawing.Point(11, 12);
             this.grpTestTitle.Name = "grpTestTitle";
@@ -80,42 +80,42 @@
             this.grpTestTitle.TabStop = false;
             this.grpTestTitle.Text = "Vision Test";
             // 
-            // groupBox1
+            // dtpAppointmentDate
             // 
-            this.groupBox1.Controls.Add(this.label11);
-            this.groupBox1.Controls.Add(this.label12);
-            this.groupBox1.Controls.Add(this.label4);
-            this.groupBox1.Controls.Add(this.label8);
-            this.groupBox1.Controls.Add(this.label9);
-            this.groupBox1.Controls.Add(this.label10);
-            this.groupBox1.Location = new System.Drawing.Point(18, 426);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(583, 111);
-            this.groupBox1.TabIndex = 0;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Retake Test Info";
+            this.dtpAppointmentDate.Location = new System.Drawing.Point(263, 297);
+            this.dtpAppointmentDate.Name = "dtpAppointmentDate";
+            this.dtpAppointmentDate.Size = new System.Drawing.Size(182, 20);
+            this.dtpAppointmentDate.TabIndex = 43;
             // 
-            // btnClose
+            // btnSave
             // 
-            this.btnClose.Location = new System.Drawing.Point(245, 626);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(148, 48);
-            this.btnClose.TabIndex = 0;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            this.btnSave.Location = new System.Drawing.Point(458, 554);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(143, 48);
+            this.btnSave.TabIndex = 42;
+            this.btnSave.Text = "Save";
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.button1_Click);
             // 
-            // lblManagePeople
+            // lblApplicationFees
             // 
-            this.lblManagePeople.AutoSize = true;
-            this.lblManagePeople.BackColor = System.Drawing.Color.Transparent;
-            this.lblManagePeople.Font = new System.Drawing.Font("Arial Narrow", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblManagePeople.ForeColor = System.Drawing.Color.Red;
-            this.lblManagePeople.Location = new System.Drawing.Point(156, 25);
-            this.lblManagePeople.Name = "lblManagePeople";
-            this.lblManagePeople.Size = new System.Drawing.Size(226, 43);
-            this.lblManagePeople.TabIndex = 3;
-            this.lblManagePeople.Text = "Schedule Test";
+            this.lblApplicationFees.AutoSize = true;
+            this.lblApplicationFees.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lblApplicationFees.Location = new System.Drawing.Point(259, 335);
+            this.lblApplicationFees.Name = "lblApplicationFees";
+            this.lblApplicationFees.Size = new System.Drawing.Size(60, 23);
+            this.lblApplicationFees.TabIndex = 41;
+            this.lblApplicationFees.Text = "?????";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label2.Location = new System.Drawing.Point(181, 335);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(52, 23);
+            this.label2.TabIndex = 40;
+            this.label2.Text = "Fees:";
             // 
             // lblTrial
             // 
@@ -207,25 +207,52 @@
             this.lbl1.TabIndex = 30;
             this.lbl1.Text = "D.L.ApplicationID :";
             // 
-            // lblApplicationFees
+            // lblScheduleTestTitle
             // 
-            this.lblApplicationFees.AutoSize = true;
-            this.lblApplicationFees.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.lblApplicationFees.Location = new System.Drawing.Point(259, 335);
-            this.lblApplicationFees.Name = "lblApplicationFees";
-            this.lblApplicationFees.Size = new System.Drawing.Size(60, 23);
-            this.lblApplicationFees.TabIndex = 41;
-            this.lblApplicationFees.Text = "?????";
+            this.lblScheduleTestTitle.AutoSize = true;
+            this.lblScheduleTestTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblScheduleTestTitle.Font = new System.Drawing.Font("Arial Narrow", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblScheduleTestTitle.ForeColor = System.Drawing.Color.Red;
+            this.lblScheduleTestTitle.Location = new System.Drawing.Point(156, 25);
+            this.lblScheduleTestTitle.Name = "lblScheduleTestTitle";
+            this.lblScheduleTestTitle.Size = new System.Drawing.Size(226, 43);
+            this.lblScheduleTestTitle.TabIndex = 3;
+            this.lblScheduleTestTitle.Text = "Schedule Test";
             // 
-            // label2
+            // groupBox1
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(181, 335);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(52, 23);
-            this.label2.TabIndex = 40;
-            this.label2.Text = "Fees:";
+            this.groupBox1.Controls.Add(this.label11);
+            this.groupBox1.Controls.Add(this.label12);
+            this.groupBox1.Controls.Add(this.label4);
+            this.groupBox1.Controls.Add(this.label8);
+            this.groupBox1.Controls.Add(this.label9);
+            this.groupBox1.Controls.Add(this.label10);
+            this.groupBox1.Location = new System.Drawing.Point(18, 426);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(583, 111);
+            this.groupBox1.TabIndex = 0;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Retake Test Info";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label11.Location = new System.Drawing.Point(409, 28);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(60, 23);
+            this.label11.TabIndex = 47;
+            this.label11.Text = "?????";
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label12.Location = new System.Drawing.Point(309, 28);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(94, 23);
+            this.label12.TabIndex = 46;
+            this.label12.Text = "Total Fees:";
             // 
             // label4
             // 
@@ -267,42 +294,15 @@
             this.label10.TabIndex = 42;
             this.label10.Text = "R.App.Fees:";
             // 
-            // label11
+            // btnClose
             // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label11.Location = new System.Drawing.Point(409, 28);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(60, 23);
-            this.label11.TabIndex = 47;
-            this.label11.Text = "?????";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label12.Location = new System.Drawing.Point(309, 28);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(94, 23);
-            this.label12.TabIndex = 46;
-            this.label12.Text = "Total Fees:";
-            // 
-            // btnSave
-            // 
-            this.btnSave.Location = new System.Drawing.Point(458, 554);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(143, 48);
-            this.btnSave.TabIndex = 42;
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = true;
-            this.btnSave.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // dtpAppointmentDate
-            // 
-            this.dtpAppointmentDate.Location = new System.Drawing.Point(263, 297);
-            this.dtpAppointmentDate.Name = "dtpAppointmentDate";
-            this.dtpAppointmentDate.Size = new System.Drawing.Size(182, 20);
-            this.dtpAppointmentDate.TabIndex = 43;
+            this.btnClose.Location = new System.Drawing.Point(245, 626);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(148, 48);
+            this.btnClose.TabIndex = 0;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // frmAddEditTestAppointment
             // 
@@ -327,7 +327,7 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Label lblManagePeople;
+        private System.Windows.Forms.Label lblScheduleTestTitle;
         private System.Windows.Forms.Label lblApplicationFees;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblTrial;

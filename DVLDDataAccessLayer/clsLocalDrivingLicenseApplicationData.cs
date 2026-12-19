@@ -193,5 +193,39 @@ namespace DVLDDataAccessLayer
             finally { connection.Close(); }
             return wasFound;
         }
+        static public int GetNumberOfTestTrials(int localDrivingLicenseID,int testTypeID
+        {
+            int TestTrials = 0;
+            string query = "select Count(*) as TestTrials from  TestAppointments where LocalDrivingLicenseApplicationID=@localDrivingLicenseID and " +
+                "TestTypeID =@testTypeID  and IsLocked=1 " 
+                ;
+            SqlConnection connection = new SqlConnection(ClsDataAccessSetting.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@localDrivingLicenseID", localDrivingLicenseID);
+            command.Parameters.AddWithValue("@testTypeID", localDrivingLicenseID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    TestTrials = (int)reader["TestTrials"];
+
+                   
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+
+            connection.Close();
+            return TestTrials;
+
+        }
+
     }
 }
