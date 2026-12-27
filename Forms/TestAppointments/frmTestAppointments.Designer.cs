@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.ctrlLocalDrivingLicenseFullInfo1 = new DVLD.user_Controls.ctrlLocalDrivingLicenseFullInfo();
-            this.lblManagePeople = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
@@ -45,17 +45,17 @@
             this.ctrlLocalDrivingLicenseFullInfo1.Size = new System.Drawing.Size(825, 404);
             this.ctrlLocalDrivingLicenseFullInfo1.TabIndex = 0;
             // 
-            // lblManagePeople
+            // lblTitle
             // 
-            this.lblManagePeople.AutoSize = true;
-            this.lblManagePeople.BackColor = System.Drawing.Color.Transparent;
-            this.lblManagePeople.Font = new System.Drawing.Font("Arial Narrow", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblManagePeople.ForeColor = System.Drawing.Color.Red;
-            this.lblManagePeople.Location = new System.Drawing.Point(311, 25);
-            this.lblManagePeople.Name = "lblManagePeople";
-            this.lblManagePeople.Size = new System.Drawing.Size(296, 43);
-            this.lblManagePeople.TabIndex = 2;
-            this.lblManagePeople.Text = "Test Appointments";
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.Font = new System.Drawing.Font("Arial Narrow", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.Red;
+            this.lblTitle.Location = new System.Drawing.Point(311, 25);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(296, 43);
+            this.lblTitle.TabIndex = 2;
+            this.lblTitle.Text = "Test Appointments";
             // 
             // dataGridView1
             // 
@@ -119,7 +119,7 @@
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.lblManagePeople);
+            this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.ctrlLocalDrivingLicenseFullInfo1);
             this.Name = "frmTestAppointments";
             this.Text = "frmTestAppointments";
@@ -132,7 +132,7 @@
         #endregion
 
         private user_Controls.ctrlLocalDrivingLicenseFullInfo ctrlLocalDrivingLicenseFullInfo1;
-        private System.Windows.Forms.Label lblManagePeople;
+        private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;

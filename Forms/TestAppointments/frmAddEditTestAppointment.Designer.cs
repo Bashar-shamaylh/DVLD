@@ -43,7 +43,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.lbl1 = new System.Windows.Forms.Label();
             this.lblScheduleTestTitle = new System.Windows.Forms.Label();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.grbRetakeTestInfo = new System.Windows.Forms.GroupBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -53,7 +53,7 @@
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.btnClose = new System.Windows.Forms.Button();
             this.grpTestTitle.SuspendLayout();
-            this.groupBox1.SuspendLayout();
+            this.grbRetakeTestInfo.SuspendLayout();
             this.SuspendLayout();
             // 
             // grpTestTitle
@@ -72,7 +72,7 @@
             this.grpTestTitle.Controls.Add(this.label3);
             this.grpTestTitle.Controls.Add(this.lbl1);
             this.grpTestTitle.Controls.Add(this.lblScheduleTestTitle);
-            this.grpTestTitle.Controls.Add(this.groupBox1);
+            this.grpTestTitle.Controls.Add(this.grbRetakeTestInfo);
             this.grpTestTitle.Location = new System.Drawing.Point(11, 12);
             this.grpTestTitle.Name = "grpTestTitle";
             this.grpTestTitle.Size = new System.Drawing.Size(624, 608);
@@ -219,20 +219,20 @@
             this.lblScheduleTestTitle.TabIndex = 3;
             this.lblScheduleTestTitle.Text = "Schedule Test";
             // 
-            // groupBox1
+            // grbRetakeTestInfo
             // 
-            this.groupBox1.Controls.Add(this.label11);
-            this.groupBox1.Controls.Add(this.label12);
-            this.groupBox1.Controls.Add(this.label4);
-            this.groupBox1.Controls.Add(this.label8);
-            this.groupBox1.Controls.Add(this.label9);
-            this.groupBox1.Controls.Add(this.label10);
-            this.groupBox1.Location = new System.Drawing.Point(18, 426);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(583, 111);
-            this.groupBox1.TabIndex = 0;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Retake Test Info";
+            this.grbRetakeTestInfo.Controls.Add(this.label11);
+            this.grbRetakeTestInfo.Controls.Add(this.label12);
+            this.grbRetakeTestInfo.Controls.Add(this.label4);
+            this.grbRetakeTestInfo.Controls.Add(this.label8);
+            this.grbRetakeTestInfo.Controls.Add(this.label9);
+            this.grbRetakeTestInfo.Controls.Add(this.label10);
+            this.grbRetakeTestInfo.Location = new System.Drawing.Point(18, 426);
+            this.grbRetakeTestInfo.Name = "grbRetakeTestInfo";
+            this.grbRetakeTestInfo.Size = new System.Drawing.Size(583, 111);
+            this.grbRetakeTestInfo.TabIndex = 0;
+            this.grbRetakeTestInfo.TabStop = false;
+            this.grbRetakeTestInfo.Text = "Retake Test Info";
             // 
             // label11
             // 
@@ -315,8 +315,8 @@
             this.Text = "frmAddEditTestAppointment";
             this.grpTestTitle.ResumeLayout(false);
             this.grpTestTitle.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
+            this.grbRetakeTestInfo.ResumeLayout(false);
+            this.grbRetakeTestInfo.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -324,7 +324,7 @@
         #endregion
 
         private System.Windows.Forms.GroupBox grpTestTitle;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox grbRetakeTestInfo;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label lblScheduleTestTitle;

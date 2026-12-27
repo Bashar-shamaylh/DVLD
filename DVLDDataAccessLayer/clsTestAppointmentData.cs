@@ -79,7 +79,7 @@ namespace DVLDDataAccessLayer
         static public int AddNewTestAppointment( int localdrivinglicenseid,  DateTime appointmentdate,  int userid,  float paidfees,  int testtypeid,  bool islocked)
         {
             int id = -1;
-            string query = @"insert into TestAppointments (LocalDrivingLicenseApplicationID,AppointmentDate,PaidFees,UserID,TestTypeID,IsLocked) Values  (@localdrivinglicenseid,@appointmentdate,@userid,@paidfees,@testtypeid,@islocked) ;
+            string query = @"insert into TestAppointments (LocalDrivingLicenseApplicationID,AppointmentDate,PaidFees,UserID,TestTypeID,IsLocked) Values  (@localdrivinglicenseid,@appointmentdate,@paidfees,@userid,@testtypeid,@islocked) ;
                                 SELECT SCOPE_IDENTITY()";
             SqlConnection connection = new SqlConnection(ClsDataAccessSetting.ConnectionString);
             SqlCommand command = new SqlCommand(query, connection);

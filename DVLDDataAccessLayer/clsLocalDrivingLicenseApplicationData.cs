@@ -193,7 +193,7 @@ namespace DVLDDataAccessLayer
             finally { connection.Close(); }
             return wasFound;
         }
-        static public int GetNumberOfTestTrials(int localDrivingLicenseID,int testTypeID
+        static public int GetNumberOfTestTrials(int localDrivingLicenseID,int testTypeID)
         {
             int TestTrials = 0;
             string query = "select Count(*) as TestTrials from  TestAppointments where LocalDrivingLicenseApplicationID=@localDrivingLicenseID and " +

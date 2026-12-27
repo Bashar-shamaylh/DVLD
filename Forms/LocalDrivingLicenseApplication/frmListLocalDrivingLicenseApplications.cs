@@ -161,7 +161,7 @@ namespace DVLD.Forms.LocalDrivingLicenseApplication
         private void visionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int Localid = Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
-            frmTestAppointments frmTestAppointments = new frmTestAppointments(Localid);
+            frmTestAppointments frmTestAppointments = new frmTestAppointments(Localid,clsTestType.enTestType.VisionTest);
             frmTestAppointments.ShowDialog();
         }
     }

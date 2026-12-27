@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLDBussnissLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,13 +13,23 @@ namespace DVLD.Forms.TestAppointments
 {
     public partial class frmTestAppointments : Form
     {
+        private int _LocalDrivingLicenseApplicationID;
+        private clsTestType _TestTypeInfo;
         public frmTestAppointments()
         {
             InitializeComponent();
         }
-        public frmTestAppointments(int localDrivingLicenseApplicationID)
+        public frmTestAppointments(int localDrivingLicenseApplicationID, clsTestType.enTestType testtypeid)
         {
             InitializeComponent();
+            _TestTypeInfo = clsTestType.FindTestTypeByID((int)testtypeid);
+            if (_TestTypeInfo == null)
+            {
+                return;
+            }
+            lblTitle.Text = _TestTypeInfo.TestTypeName;
+            _LocalDrivingLicenseApplicationID =localDrivingLicenseApplicationID;
+            
             ctrlLocalDrivingLicenseFullInfo1.LoadApplicationInfo(localDrivingLicenseApplicationID);
         }
 
@@ -29,7 +40,7 @@ namespace DVLD.Forms.TestAppointments
 
         private void button1_Click(object sender, EventArgs e)
         {
-            frmAddEditTestAppointment frm=new frmAddEditTestAppointment();
+            frmAddEditTestAppointment frm=new frmAddEditTestAppointment(_LocalDrivingLicenseApplicationID,_TestTypeInfo.TestTypeID);
             frm.Show();
         }
     }

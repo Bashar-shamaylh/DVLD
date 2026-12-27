@@ -20,6 +20,7 @@ namespace DVLD.Forms.TestAppointments
         public frmAddEditTestAppointment(int localDrivingLicenseApplicationID,clsTestType.enTestType testtypeid)
         {
             InitializeComponent();
+            
             _TestTypeInfo = clsTestType.FindTestTypeByID((int)testtypeid);
             if(_TestTypeInfo==null)
             {
@@ -35,6 +36,10 @@ namespace DVLD.Forms.TestAppointments
             }
             _LocalDrivingLicenseAppID = localDrivingLicenseApplicationID;
             _FillInfoIntoTheForm();
+            if(Convert.ToInt32( lblTrial.Text)== 0)
+            {
+                grbRetakeTestInfo.Enabled = false;
+            }
             
         }
 
@@ -68,7 +73,21 @@ namespace DVLD.Forms.TestAppointments
 
         private void button1_Click(object sender, EventArgs e)
         {
+            clsTestAppointment testappoinment=new clsTestAppointment();
+            testappoinment.AppointmentDate = dtpAppointmentDate.Value;
+            testappoinment.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseAppID;
+            testappoinment.TestTypeID =(int) _TestTypeInfo.TestTypeID;
+            testappoinment.CreatedByUserID = clsGlobalProjectSettings.CurrentUserId;
+            testappoinment.PaidFees = _TestTypeInfo.TestTypeFees;
+            if(testappoinment.Save())
+            {
+                MessageBox.Show("Data was saved Succesfuly", "Success", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            }
+            else
+            {
+                MessageBox.Show("Save Data Was Faild", "Faild", MessageBoxButtons.RetryCancel, MessageBoxIcon.Error);
 
+            }
         }
     }
 }
