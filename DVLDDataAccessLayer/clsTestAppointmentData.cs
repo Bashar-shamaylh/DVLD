@@ -44,38 +44,38 @@ namespace DVLDDataAccessLayer
             return isFound;
 
         }
-        //static public bool GetUserByPersonID(ref int userid, ref string username, ref string userpassword, int personid, ref bool isactive)
-        //{
-        //    bool isFound = false;
-        //    string query = "select * from Users where PersonID=@personid";
-        //    SqlConnection connection = new SqlConnection(ClsDataAccessSetting.ConnectionString);
-        //    SqlCommand command = new SqlCommand(query, connection);
-        //    command.Parameters.AddWithValue("@personid", personid);
+        static public DataTable GetTestAppointmentsByLocalDrivingLicenseIDAndTestTypeID(int localdrivinglicenseid, int testtypeid)
+        {
+            DataTable dt = new DataTable();
+            string query = "select TestAppointmentID,AppointmentDate,PaidFees,IsLocked from TestAppointments where LocalDrivingLicenseApplicationID=@localdrivinglicenseid and TestTypeID=@testtypeid";
+            SqlConnection connection = new SqlConnection(ClsDataAccessSetting.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@localdrivinglicenseid", localdrivinglicenseid);
+            command.Parameters.AddWithValue("@testtypeid", testtypeid);
 
-        //    try
-        //    {
-        //        connection.Open();
-        //        SqlDataReader reader = command.ExecuteReader();
-        //        if (reader.Read())
-        //        {
-        //            username = (string)reader["UserName"];
-        //            userpassword = (string)reader["UserPassword"];
-        //            userid = (int)reader["UserID"];
-        //            isactive = (bool)reader["isActive"];
-        //            isFound = true;
-        //        }
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    dt.Load(reader);
+                    
+                    
+                }
 
-        //    }
-        //    catch (Exception ex)
-        //    {
+            }
+            catch (Exception ex)
+            {
 
-        //        throw;
-        //    }
+                throw;
+            }
 
-        //    connection.Close();
-        //    return isFound;
+            connection.Close();
+            return dt;
 
-        //}
+        }
+
         static public int AddNewTestAppointment( int localdrivinglicenseid,  DateTime appointmentdate,  int userid,  float paidfees,  int testtypeid,  bool islocked)
         {
             int id = -1;

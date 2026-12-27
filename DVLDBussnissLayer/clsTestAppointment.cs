@@ -97,10 +97,10 @@ namespace DVLDBussnissLayer
         {
             return clsTestAppointment.Delete(id);
         }
-        public static DataTable GetTestAppointmentsInfo()
+        public static DataTable GetTestAppointmentsInfo(int localdrivinglicenseapplicationid,int testtypeid)
         {
-            //return clsTestsData.get();
-            return null;
+            
+            return clsTestAppointmentData.GetTestAppointmentsByLocalDrivingLicenseIDAndTestTypeID(localdrivinglicenseapplicationid,testtypeid);
         }
     }
 }

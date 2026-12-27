@@ -35,7 +35,7 @@ namespace DVLDDataAccessLayer
             catch (Exception ex)
             {
 
-                throw; 
+                //throw; 
             }
 
             connection.Close();
