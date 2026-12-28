@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.ctrlLocalDrivingLicenseFullInfo1 = new DVLD.user_Controls.ctrlLocalDrivingLicenseFullInfo();
+            this.components = new System.ComponentModel.Container();
             this.lblTitle = new System.Windows.Forms.Label();
             this.dgvAppointments = new System.Windows.Forms.DataGridView();
             this.button1 = new System.Windows.Forms.Button();
@@ -36,15 +36,13 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lblNumberOfRecordsResult = new System.Windows.Forms.Label();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.EditAppointment = new System.Windows.Forms.ToolStripMenuItem();
+            this.TakeTest = new System.Windows.Forms.ToolStripMenuItem();
+            this.ctrlLocalDrivingLicenseFullInfo1 = new DVLD.user_Controls.ctrlLocalDrivingLicenseFullInfo();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAppointments)).BeginInit();
+            this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // ctrlLocalDrivingLicenseFullInfo1
-            // 
-            this.ctrlLocalDrivingLicenseFullInfo1.Location = new System.Drawing.Point(28, 71);
-            this.ctrlLocalDrivingLicenseFullInfo1.Name = "ctrlLocalDrivingLicenseFullInfo1";
-            this.ctrlLocalDrivingLicenseFullInfo1.Size = new System.Drawing.Size(825, 404);
-            this.ctrlLocalDrivingLicenseFullInfo1.TabIndex = 0;
             // 
             // lblTitle
             // 
@@ -61,6 +59,7 @@
             // dgvAppointments
             // 
             this.dgvAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAppointments.ContextMenuStrip = this.contextMenuStrip1;
             this.dgvAppointments.Location = new System.Drawing.Point(28, 545);
             this.dgvAppointments.Name = "dgvAppointments";
             this.dgvAppointments.Size = new System.Drawing.Size(825, 220);
@@ -122,11 +121,40 @@
             this.lblNumberOfRecordsResult.TabIndex = 8;
             this.lblNumberOfRecordsResult.Text = "#Records :";
             // 
+            // contextMenuStrip1
+            // 
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.EditAppointment,
+            this.TakeTest});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(181, 70);
+            // 
+            // EditAppointment
+            // 
+            this.EditAppointment.Name = "EditAppointment";
+            this.EditAppointment.Size = new System.Drawing.Size(180, 22);
+            this.EditAppointment.Text = "Edit";
+            this.EditAppointment.Click += new System.EventHandler(this.EditAppointment_Click);
+            // 
+            // TakeTest
+            // 
+            this.TakeTest.Name = "TakeTest";
+            this.TakeTest.Size = new System.Drawing.Size(180, 22);
+            this.TakeTest.Text = "Take Test";
+            this.TakeTest.Click += new System.EventHandler(this.TakeTest_Click);
+            // 
+            // ctrlLocalDrivingLicenseFullInfo1
+            // 
+            this.ctrlLocalDrivingLicenseFullInfo1.Location = new System.Drawing.Point(28, 71);
+            this.ctrlLocalDrivingLicenseFullInfo1.Name = "ctrlLocalDrivingLicenseFullInfo1";
+            this.ctrlLocalDrivingLicenseFullInfo1.Size = new System.Drawing.Size(825, 404);
+            this.ctrlLocalDrivingLicenseFullInfo1.TabIndex = 0;
+            // 
             // frmTestAppointments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(909, 880);
+            this.ClientSize = new System.Drawing.Size(909, 749);
             this.Controls.Add(this.lblNumberOfRecordsResult);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
@@ -138,6 +166,7 @@
             this.Name = "frmTestAppointments";
             this.Text = "frmTestAppointments";
             ((System.ComponentModel.ISupportInitialize)(this.dgvAppointments)).EndInit();
+            this.contextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -153,5 +182,8 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblNumberOfRecordsResult;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem EditAppointment;
+        private System.Windows.Forms.ToolStripMenuItem TakeTest;
     }
 }

@@ -53,5 +53,18 @@ namespace DVLD.Forms.TestAppointments
             frm.Show();
             _RefreshAppointmentsList();
         }
+
+        private void EditAppointment_Click(object sender, EventArgs e)
+        {
+            frmAddEditTestAppointment frm = new frmAddEditTestAppointment(_LocalDrivingLicenseApplicationID, _TestTypeInfo.TestTypeID, (int)dgvAppointments.CurrentRow.Cells[0].Value);
+            frm.Show();
+            _RefreshAppointmentsList();
+        }
+
+        private void TakeTest_Click(object sender, EventArgs e)
+        {
+            frmTakeTest frm = new frmTakeTest();
+            frm.Show();
+        }
     }
 }

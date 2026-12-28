@@ -17,6 +17,9 @@ namespace DVLD.Forms.TestAppointments
         private int _LocalDrivingLicenseAppID = -1;
         public int LocalDrivingLicenseAppID { get { return _LocalDrivingLicenseAppID; } }
         private clsTestType _TestTypeInfo;
+        private clsTestAppointment _TestAppointment;
+        private int _TestAppointmentID;
+
         public frmAddEditTestAppointment(int localDrivingLicenseApplicationID,clsTestType.enTestType testtypeid)
         {
             InitializeComponent();
@@ -41,6 +44,43 @@ namespace DVLD.Forms.TestAppointments
                 grbRetakeTestInfo.Enabled = false;
             }
             
+        }
+        public frmAddEditTestAppointment(int localDrivingLicenseApplicationID, clsTestType.enTestType testtypeid,int TestID)
+        {
+            InitializeComponent();
+           
+            _TestTypeInfo = clsTestType.FindTestTypeByID((int)testtypeid);
+            if (_TestTypeInfo == null)
+            {
+                return;
+            }
+            lblScheduleTestTitle.Text = _TestTypeInfo.TestTypeName;
+            _LocalDrivingLicenseApp = clsLocalDrivingLicenseApplication.Find(localDrivingLicenseApplicationID);
+            if (_LocalDrivingLicenseApp == null)
+            {
+                ResetFormInfo();
+                MessageBox.Show("Error", "No Local Driving License Application With This ID", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            _LocalDrivingLicenseAppID = localDrivingLicenseApplicationID;
+            _FillInfoIntoTheForm();
+            if (Convert.ToInt32(lblTrial.Text) == 0)
+            {
+                grbRetakeTestInfo.Enabled = false;
+            }
+            _TestAppointmentID = TestID;
+            _TestAppointment = clsTestAppointment.Find(TestID);
+            if (_TestAppointment==null)
+            {
+                return;
+            }
+            if(_TestAppointment.IsLocked)
+            {
+                btnSave.Enabled = false;
+                dtpAppointmentDate.Enabled = false;
+            }
+            
+
         }
 
         public void LoadApplicationInfo(int localDrivingApplicationID)
@@ -73,15 +113,20 @@ namespace DVLD.Forms.TestAppointments
 
         private void button1_Click(object sender, EventArgs e)
         {
-            clsTestAppointment testappoinment=new clsTestAppointment();
-            testappoinment.AppointmentDate = dtpAppointmentDate.Value;
-            testappoinment.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseAppID;
-            testappoinment.TestTypeID =(int) _TestTypeInfo.TestTypeID;
-            testappoinment.CreatedByUserID = clsGlobalProjectSettings.CurrentUserId;
-            testappoinment.PaidFees = _TestTypeInfo.TestTypeFees;
-            if(testappoinment.Save())
+            if(_TestAppointmentID==-1)
             {
-                MessageBox.Show("Data was saved Succesfuly", "Success", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                clsTestAppointment _TestAppointment = new clsTestAppointment();
+                _TestAppointment.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseAppID;
+                _TestAppointment.TestTypeID = (int)_TestTypeInfo.TestTypeID;
+                _TestAppointment.CreatedByUserID = clsGlobalProjectSettings.CurrentUserId;
+                _TestAppointment.PaidFees = _TestTypeInfo.TestTypeFees;
+            }
+            _TestAppointment.AppointmentDate = dtpAppointmentDate.Value;
+
+
+            if (_TestAppointment.Save())
+            {
+                MessageBox.Show("Data was saved Succesfuly", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
