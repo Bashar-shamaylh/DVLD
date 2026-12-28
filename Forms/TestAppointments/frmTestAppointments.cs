@@ -15,6 +15,8 @@ namespace DVLD.Forms.TestAppointments
     {
         private int _LocalDrivingLicenseApplicationID;
         private clsTestType _TestTypeInfo;
+        private static DataTable _dtAllAppointments;
+
         public frmTestAppointments()
         {
             InitializeComponent();
@@ -31,6 +33,13 @@ namespace DVLD.Forms.TestAppointments
             _LocalDrivingLicenseApplicationID =localDrivingLicenseApplicationID;
             
             ctrlLocalDrivingLicenseFullInfo1.LoadApplicationInfo(localDrivingLicenseApplicationID);
+            _RefreshAppointmentsList();
+        }
+        private void _RefreshAppointmentsList()
+        {
+            _dtAllAppointments = clsTestAppointment.GetTestAppointmentsInfo(_LocalDrivingLicenseApplicationID,(int)_TestTypeInfo.TestTypeID);
+            dgvAppointments.DataSource = _dtAllAppointments;
+            lblNumberOfRecordsResult.Text = _dtAllAppointments.Rows.Count.ToString();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -42,6 +51,7 @@ namespace DVLD.Forms.TestAppointments
         {
             frmAddEditTestAppointment frm=new frmAddEditTestAppointment(_LocalDrivingLicenseApplicationID,_TestTypeInfo.TestTypeID);
             frm.Show();
+            _RefreshAppointmentsList();
         }
     }
 }

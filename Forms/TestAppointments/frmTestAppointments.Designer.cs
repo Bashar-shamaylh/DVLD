@@ -30,12 +30,13 @@
         {
             this.ctrlLocalDrivingLicenseFullInfo1 = new DVLD.user_Controls.ctrlLocalDrivingLicenseFullInfo();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvAppointments = new System.Windows.Forms.DataGridView();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.lblNumberOfRecordsResult = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAppointments)).BeginInit();
             this.SuspendLayout();
             // 
             // ctrlLocalDrivingLicenseFullInfo1
@@ -57,13 +58,13 @@
             this.lblTitle.TabIndex = 2;
             this.lblTitle.Text = "Test Appointments";
             // 
-            // dataGridView1
+            // dgvAppointments
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(28, 545);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(825, 220);
-            this.dataGridView1.TabIndex = 3;
+            this.dgvAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAppointments.Location = new System.Drawing.Point(28, 545);
+            this.dgvAppointments.Name = "dgvAppointments";
+            this.dgvAppointments.Size = new System.Drawing.Size(825, 220);
+            this.dgvAppointments.TabIndex = 3;
             // 
             // button1
             // 
@@ -109,21 +110,34 @@
             this.label2.TabIndex = 7;
             this.label2.Text = "Appointments :";
             // 
+            // lblNumberOfRecordsResult
+            // 
+            this.lblNumberOfRecordsResult.AutoSize = true;
+            this.lblNumberOfRecordsResult.BackColor = System.Drawing.Color.Transparent;
+            this.lblNumberOfRecordsResult.Font = new System.Drawing.Font("Arial Narrow", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNumberOfRecordsResult.ForeColor = System.Drawing.Color.Black;
+            this.lblNumberOfRecordsResult.Location = new System.Drawing.Point(154, 774);
+            this.lblNumberOfRecordsResult.Name = "lblNumberOfRecordsResult";
+            this.lblNumberOfRecordsResult.Size = new System.Drawing.Size(138, 33);
+            this.lblNumberOfRecordsResult.TabIndex = 8;
+            this.lblNumberOfRecordsResult.Text = "#Records :";
+            // 
             // frmTestAppointments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(909, 749);
+            this.ClientSize = new System.Drawing.Size(909, 880);
+            this.Controls.Add(this.lblNumberOfRecordsResult);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.dgvAppointments);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.ctrlLocalDrivingLicenseFullInfo1);
             this.Name = "frmTestAppointments";
             this.Text = "frmTestAppointments";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAppointments)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -133,10 +147,11 @@
 
         private user_Controls.ctrlLocalDrivingLicenseFullInfo ctrlLocalDrivingLicenseFullInfo1;
         private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvAppointments;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblNumberOfRecordsResult;
     }
 }
