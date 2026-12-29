@@ -24,7 +24,7 @@ namespace DVLDDataAccessLayer
                 SqlDataReader reader = command.ExecuteReader();
                 if (reader.Read())
                 {
-                     localdrivinglicenseid = (int)reader["LocalDrivingLicenseID"];
+                     localdrivinglicenseid = (int)reader["LocalDrivingLicenseApplicationID"];
                     appointmentdate = (DateTime)reader["AppointmentDate"];
                     userid = (int)reader["UserID"];
                     paidfees = Convert.ToSingle(reader["PaidFees"]);

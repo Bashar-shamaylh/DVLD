@@ -49,6 +49,8 @@
             this.lbl1 = new System.Windows.Forms.Label();
             this.lblManagePeople = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblTestID = new System.Windows.Forms.Label();
             this.grpTestTitle.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -63,6 +65,8 @@
             // 
             // grpTestTitle
             // 
+            this.grpTestTitle.Controls.Add(this.label1);
+            this.grpTestTitle.Controls.Add(this.lblTestID);
             this.grpTestTitle.Controls.Add(this.label8);
             this.grpTestTitle.Controls.Add(this.textBox1);
             this.grpTestTitle.Controls.Add(this.label4);
@@ -92,7 +96,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label8.Location = new System.Drawing.Point(66, 447);
+            this.label8.Location = new System.Drawing.Point(73, 465);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(63, 23);
             this.label8.TabIndex = 47;
@@ -100,7 +104,7 @@
             // 
             // textBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(175, 447);
+            this.textBox1.Location = new System.Drawing.Point(175, 472);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(432, 145);
@@ -110,7 +114,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label4.Location = new System.Drawing.Point(66, 406);
+            this.label4.Location = new System.Drawing.Point(73, 424);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(76, 23);
             this.label4.TabIndex = 45;
@@ -119,7 +123,7 @@
             // rdoFail
             // 
             this.rdoFail.AutoSize = true;
-            this.rdoFail.Location = new System.Drawing.Point(252, 406);
+            this.rdoFail.Location = new System.Drawing.Point(245, 430);
             this.rdoFail.Name = "rdoFail";
             this.rdoFail.Size = new System.Drawing.Size(41, 17);
             this.rdoFail.TabIndex = 44;
@@ -130,7 +134,7 @@
             // rdoPass
             // 
             this.rdoPass.AutoSize = true;
-            this.rdoPass.Location = new System.Drawing.Point(185, 406);
+            this.rdoPass.Location = new System.Drawing.Point(178, 430);
             this.rdoPass.Name = "rdoPass";
             this.rdoPass.Size = new System.Drawing.Size(48, 17);
             this.rdoPass.TabIndex = 43;
@@ -279,6 +283,26 @@
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label1.Location = new System.Drawing.Point(259, 371);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(115, 23);
+            this.label1.TabIndex = 49;
+            this.label1.Text = "Not Taken Yet";
+            // 
+            // lblTestID
+            // 
+            this.lblTestID.AutoSize = true;
+            this.lblTestID.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lblTestID.Location = new System.Drawing.Point(162, 371);
+            this.lblTestID.Name = "lblTestID";
+            this.lblTestID.Size = new System.Drawing.Size(71, 23);
+            this.lblTestID.TabIndex = 48;
+            this.lblTestID.Text = "Test ID :";
+            // 
             // frmTakeTest
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -318,5 +342,7 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.RadioButton rdoFail;
         private System.Windows.Forms.RadioButton rdoPass;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblTestID;
     }
 }
