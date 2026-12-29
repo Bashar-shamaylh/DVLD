@@ -63,7 +63,7 @@ namespace DVLD.Forms.TestAppointments
 
         private void TakeTest_Click(object sender, EventArgs e)
         {
-            frmTakeTest frm = new frmTakeTest();
+            frmTakeTest frm = new frmTakeTest((int)dgvAppointments.CurrentRow.Cells[0].Value);
             frm.Show();
         }
     }

@@ -30,8 +30,10 @@
         {
             this.btnClose = new System.Windows.Forms.Button();
             this.grpTestTitle = new System.Windows.Forms.GroupBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblTestID = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtNotes = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.rdoFail = new System.Windows.Forms.RadioButton();
             this.rdoPass = new System.Windows.Forms.RadioButton();
@@ -49,8 +51,6 @@
             this.lbl1 = new System.Windows.Forms.Label();
             this.lblManagePeople = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lblTestID = new System.Windows.Forms.Label();
             this.grpTestTitle.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -62,13 +62,14 @@
             this.btnClose.TabIndex = 1;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // grpTestTitle
             // 
             this.grpTestTitle.Controls.Add(this.label1);
             this.grpTestTitle.Controls.Add(this.lblTestID);
             this.grpTestTitle.Controls.Add(this.label8);
-            this.grpTestTitle.Controls.Add(this.textBox1);
+            this.grpTestTitle.Controls.Add(this.txtNotes);
             this.grpTestTitle.Controls.Add(this.label4);
             this.grpTestTitle.Controls.Add(this.rdoFail);
             this.grpTestTitle.Controls.Add(this.rdoPass);
@@ -92,6 +93,26 @@
             this.grpTestTitle.TabStop = false;
             this.grpTestTitle.Text = "Vision Test";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label1.Location = new System.Drawing.Point(259, 371);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(115, 23);
+            this.label1.TabIndex = 49;
+            this.label1.Text = "Not Taken Yet";
+            // 
+            // lblTestID
+            // 
+            this.lblTestID.AutoSize = true;
+            this.lblTestID.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lblTestID.Location = new System.Drawing.Point(162, 371);
+            this.lblTestID.Name = "lblTestID";
+            this.lblTestID.Size = new System.Drawing.Size(71, 23);
+            this.lblTestID.TabIndex = 48;
+            this.lblTestID.Text = "Test ID :";
+            // 
             // label8
             // 
             this.label8.AutoSize = true;
@@ -102,13 +123,13 @@
             this.label8.TabIndex = 47;
             this.label8.Text = "Notes :";
             // 
-            // textBox1
+            // txtNotes
             // 
-            this.textBox1.Location = new System.Drawing.Point(175, 472);
-            this.textBox1.Multiline = true;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(432, 145);
-            this.textBox1.TabIndex = 46;
+            this.txtNotes.Location = new System.Drawing.Point(175, 472);
+            this.txtNotes.Multiline = true;
+            this.txtNotes.Name = "txtNotes";
+            this.txtNotes.Size = new System.Drawing.Size(432, 145);
+            this.txtNotes.TabIndex = 46;
             // 
             // label4
             // 
@@ -276,32 +297,14 @@
             // 
             // btnSave
             // 
+            this.btnSave.Enabled = false;
             this.btnSave.Location = new System.Drawing.Point(476, 641);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(143, 48);
             this.btnSave.TabIndex = 42;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label1.Location = new System.Drawing.Point(259, 371);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(115, 23);
-            this.label1.TabIndex = 49;
-            this.label1.Text = "Not Taken Yet";
-            // 
-            // lblTestID
-            // 
-            this.lblTestID.AutoSize = true;
-            this.lblTestID.Font = new System.Drawing.Font("Arial Narrow", 14.25F, System.Drawing.FontStyle.Bold);
-            this.lblTestID.Location = new System.Drawing.Point(162, 371);
-            this.lblTestID.Name = "lblTestID";
-            this.lblTestID.Size = new System.Drawing.Size(71, 23);
-            this.lblTestID.TabIndex = 48;
-            this.lblTestID.Text = "Test ID :";
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // frmTakeTest
             // 
@@ -338,7 +341,7 @@
         private System.Windows.Forms.Label lblManagePeople;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtNotes;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.RadioButton rdoFail;
         private System.Windows.Forms.RadioButton rdoPass;

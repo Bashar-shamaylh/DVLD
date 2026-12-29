@@ -164,5 +164,21 @@ namespace DVLD.Forms.LocalDrivingLicenseApplication
             frmTestAppointments frmTestAppointments = new frmTestAppointments(Localid,clsTestType.enTestType.VisionTest);
             frmTestAppointments.ShowDialog();
         }
+
+        private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            int Localid = Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            frmTestAppointments frmTestAppointments = new frmTestAppointments(Localid, clsTestType.enTestType.WrittenTest);
+            frmTestAppointments.ShowDialog();
+        }
+
+        private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            int Localid = Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            frmTestAppointments frmTestAppointments = new frmTestAppointments(Localid, clsTestType.enTestType.StreetTest);
+            frmTestAppointments.ShowDialog();
+        }
     }
 }
