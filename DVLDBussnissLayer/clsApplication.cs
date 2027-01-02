@@ -14,7 +14,7 @@ namespace DVLDBussnissLayer
         public enum enMode { AddMode = 1, UpdateMode }
         public enMode Mode = enMode.AddMode;
 
-        public enum enApplicationState { New = 1, Completed=2,Canceled=3 }
+        public enum enApplicationState { New = 1, Completed=2,Cancelled=3 }
         public enApplicationState ApplicationState = enApplicationState.New;
 
         public enum enApplicationType {

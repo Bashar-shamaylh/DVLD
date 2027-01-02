@@ -21,7 +21,9 @@ namespace DVLD.Forms.LocalDrivingLicenseApplication
         {
             InitializeComponent();
         }
-        private static DataTable _dtLocalDrivingLicenseApplications = clsLocalDrivingLicenseApplication.GetApplicationInfo();
+
+        private static DataTable _dtLocalDrivingLicenseApplicationsAll= clsLocalDrivingLicenseApplication.GetApplicationInfo();
+        private static DataTable _dtLocalDrivingLicenseApplications = _dtLocalDrivingLicenseApplicationsAll.DefaultView.ToTable(false, "LocalDrivingLicenseApplicationID", "ClassName", "NationalNumber", "FullName", "ApplicationDate", "PassedTests", "ApplicationState");
 
         private void frmListLocalDrivingLicenseApplications_Load(object sender, EventArgs e)
         {
@@ -141,6 +143,7 @@ namespace DVLD.Forms.LocalDrivingLicenseApplication
 
         private void deleteApplicationToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            clsLocalDrivingLicenseApplication.Delete(Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value));
 
         }
 
@@ -148,6 +151,7 @@ namespace DVLD.Forms.LocalDrivingLicenseApplication
         {
             int Localid = Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
             clsLocalDrivingLicenseApplication clsLocalDrivingLicenseApplication=clsLocalDrivingLicenseApplication.Find(Localid);
+
             if(clsLocalDrivingLicenseApplication.Cancel())
             {
                 MessageBox.Show("Success","Success",MessageBoxButtons.OK,MessageBoxIcon.Information);
@@ -179,6 +183,30 @@ namespace DVLD.Forms.LocalDrivingLicenseApplication
             int Localid = Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
             frmTestAppointments frmTestAppointments = new frmTestAppointments(Localid, clsTestType.enTestType.StreetTest);
             frmTestAppointments.ShowDialog();
+        }
+
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            int Localid = Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            clsLocalDrivingLicenseApplication clsLocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.Find(Localid);
+
+
+
+            string ApplicationState = dgvLocalDrivingLicenseApplications.CurrentRow.Cells["ApplicationState"].Value.ToString();
+            int PassedTests=Convert.ToInt32( dgvLocalDrivingLicenseApplications.CurrentRow.Cells["PassedTests"].Value);
+            deleteApplicationToolStripMenuItem.Enabled = ApplicationState != "Completed" ? true : false;
+            editApplicationToolStripMenuItem.Enabled = ApplicationState != "New" ? false : true;
+            cancelApplicationToolStripMenuItem.Enabled = (ApplicationState == "Cancelled"
+                || ApplicationState == "Completed") ? false : true ;
+
+            takeTestToolStripMenuItem.Enabled= (ApplicationState == "Cancelled"
+                || ApplicationState == "Completed"|| PassedTests==3) ? false : true;
+
+            schedulevisionTestToolStripMenuItem.Enabled = PassedTests == 0 ? true : false;
+            scheduleWrittenTestToolStripMenuItem.Enabled = PassedTests == 1 ? true : false;
+            scheduleStreetTestToolStripMenuItem.Enabled = PassedTests == 2 ? true : false;
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled= (PassedTests == 3 && ApplicationState == "New") ? true : false;
+            showLicenseToolStripMenuItem.Enabled = ApplicationState == "Completed" ? true : false;
         }
     }
 }

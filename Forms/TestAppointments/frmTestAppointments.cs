@@ -37,6 +37,7 @@ namespace DVLD.Forms.TestAppointments
         }
         private void _RefreshAppointmentsList()
         {
+            int x = (int)_TestTypeInfo.TestTypeID;
             _dtAllAppointments = clsTestAppointment.GetTestAppointmentsInfo(_LocalDrivingLicenseApplicationID,(int)_TestTypeInfo.TestTypeID);
             dgvAppointments.DataSource = _dtAllAppointments;
             lblNumberOfRecordsResult.Text = _dtAllAppointments.Rows.Count.ToString();

@@ -28,7 +28,7 @@ namespace DVLDBussnissLayer
         }
         clsTestType(int testTypeID, string testTypeName, float testTypeFees, string testTypeDescription)
         {
-            TestTypeID = clsTestType.enTestType.VisionTest;
+            TestTypeID = (clsTestType.enTestType)testTypeID;
             TestTypeName = testTypeName;
             TestTypeFees = testTypeFees;
             TestTypeDescription = testTypeDescription;

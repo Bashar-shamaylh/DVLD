@@ -181,10 +181,33 @@ namespace DVLDDataAccessLayer
             finally { connection.Close(); }
             return ChangeWasMade;
         }
-        public static bool DoesPersonHasActiveAppointment(int PersonID)
+        public static bool DoesApplicationHaveAnActiveAppointment(int localdrivinglicenseapplicationid)
         {
-            return false;
+            bool wasFound = false;
+            string query = @"select * from TestAppointments where LocalDrivingLicenseApplicationID=@localdrivinglicenseapplicationid and IsLocked=0;";
+            SqlConnection connection = new SqlConnection(ClsDataAccessSetting.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@localdrivinglicenseapplicationid", localdrivinglicenseapplicationid);
+            try
+            {
+                connection.Open();
+                object result = command.ExecuteScalar();
+                if (result != null)
+                    wasFound = true;
+                else
+                    wasFound = false;
+
+
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+            finally { connection.Close(); }
+            return wasFound;
         }
+    
 
     }
 }

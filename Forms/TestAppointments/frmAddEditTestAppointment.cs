@@ -18,7 +18,7 @@ namespace DVLD.Forms.TestAppointments
         public int LocalDrivingLicenseAppID { get { return _LocalDrivingLicenseAppID; } }
         private clsTestType _TestTypeInfo;
         private clsTestAppointment _TestAppointment;
-        private int _TestAppointmentID;
+        private int _TestAppointmentID=-1;
 
         public frmAddEditTestAppointment(int localDrivingLicenseApplicationID,clsTestType.enTestType testtypeid)
         {
@@ -113,9 +113,14 @@ namespace DVLD.Forms.TestAppointments
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if(clsTestAppointment.DoesApplicationHaveAnActiveAppointment(_LocalDrivingLicenseAppID))
+            {
+                MessageBox.Show("Error", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;am
+            }
             if(_TestAppointmentID==-1)
             {
-                clsTestAppointment _TestAppointment = new clsTestAppointment();
+                 _TestAppointment = new clsTestAppointment();
                 _TestAppointment.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseAppID;
                 _TestAppointment.TestTypeID = (int)_TestTypeInfo.TestTypeID;
                 _TestAppointment.CreatedByUserID = clsGlobalProjectSettings.CurrentUserId;

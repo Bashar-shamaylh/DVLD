@@ -113,7 +113,7 @@ namespace DVLDBussnissLayer
         public static bool Delete(int localDrivingLicenseApplicationID)
         {
             clsLocalDrivingLicenseApplication obj= Find(localDrivingLicenseApplicationID);
-            return clsApplicationData.DeleteApplicatoin(obj.ApplicationID) &&clsLocalDrivingLicenseApplicationData.DeleteLocalDrivingLicenseApplication(localDrivingLicenseApplicationID);
+            return clsLocalDrivingLicenseApplicationData.DeleteLocalDrivingLicenseApplication(localDrivingLicenseApplicationID)&&clsApplicationData.DeleteApplicatoin(obj.ApplicationID) ;
         }
         public static DataTable GetApplicationInfo()
         {

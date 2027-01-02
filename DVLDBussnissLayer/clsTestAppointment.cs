@@ -102,5 +102,9 @@ namespace DVLDBussnissLayer
             
             return clsTestAppointmentData.GetTestAppointmentsByLocalDrivingLicenseIDAndTestTypeID(localdrivinglicenseapplicationid,testtypeid);
         }
+        public static bool DoesApplicationHaveAnActiveAppointment(int localdrivinglicenseapplicationid)
+        {
+            return clsTestAppointmentData.DoesApplicationHaveAnActiveAppointment(localdrivinglicenseapplicationid);
+        }
     }
 }
